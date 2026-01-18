@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders - CARA Fashion</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Orders Page Styles */
+        .orders-section {
+            padding: 80px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .orders-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .orders-header h1 {
+            font-size: 2.5rem;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .orders-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .orders-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar (reuse from profile) */
+        .profile-sidebar {
+            background: linear-gradient(135deg, #088178 0%, #0a9688 100%);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            height: fit-content;
+            box-shadow: 0 10px 40px rgba(8, 129, 120, 0.3);
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 3rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-name {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            text-align: center;
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .profile-nav {
+            list-style: none;
+        }
+
+        .profile-nav li {
+            margin-bottom: 8px;
+        }
+
+        .profile-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .profile-nav a:hover,
+        .profile-nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-nav a i {
+            width: 20px;
+        }
+
+        /* Orders Content */
+        .orders-content {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .content-header h2 {
+            font-size: 1.5rem;
+            color: #222;
+        }
+
+        .orders-filter {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 8px 16px;
+            border: 2px solid #e0e0e0;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: #088178;
+            color: #088178;
+        }
+
+        /* Order Card */
+        .order-card {
+            border: 1px solid #e5e5e5;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .order-card:hover {
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .order-info {
+            display: flex;
+            gap: 30px;
+        }
+
+        .order-info-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .order-info-item .label {
+            font-size: 0.8rem;
+            color: #888;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .order-info-item .value {
+            font-weight: 600;
+            color: #333;
+            margin-top: 4px;
+        }
+
+        .order-status {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: capitalize;
+        }
+
+        .order-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .order-status.confirmed {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        .order-status.processing {
+            background: #cce5ff;
+            color: #004085;
+        }
+
+        .order-status.shipped {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .order-status.delivered {
+            background: #088178;
+            color: white;
+        }
+
+        .order-status.cancelled {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .order-items {
+            padding: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .order-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-details h4 {
+            font-size: 1rem;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .item-details .brand {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .item-details .size-qty {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .item-price {
+            font-weight: 600;
+            color: #088178;
+            font-size: 1.1rem;
+        }
+
+        .order-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background: #f9f9f9;
+            border-top: 1px solid #e5e5e5;
+        }
+
+        .order-total {
+            font-size: 1.2rem;
+        }
+
+        .order-total span {
+            font-weight: 700;
+            color: #088178;
+        }
+
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .action-btn.primary {
+            background: #088178;
+            color: white;
+            border: none;
+        }
+
+        .action-btn.primary:hover {
+            background: #066b63;
+        }
+
+        .action-btn.secondary {
+            background: white;
+            color: #666;
+            border: 2px solid #e0e0e0;
+        }
+
+        .action-btn.secondary:hover {
+            border-color: #088178;
+            color: #088178;
+        }
+
+        .action-btn.danger {
+            background: white;
+            color: #dc3545;
+            border: 2px solid #dc3545;
+        }
+
+        .action-btn.danger:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+        /* Empty State */
+        .empty-orders {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .empty-orders i {
+            font-size: 5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .empty-orders h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .empty-orders p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .shop-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #088178, #0a9688);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .shop-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 129, 120, 0.35);
+        }
+
+        /* Not Logged In */
+        .not-logged-in {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .not-logged-in i {
+            font-size: 5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .not-logged-in h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .not-logged-in p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .login-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #088178, #0a9688);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .login-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 129, 120, 0.35);
+        }
+
+        /* Loading */
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .loading i {
+            font-size: 2rem;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .orders-container {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                order: -1;
+            }
+
+            .order-info {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .order-header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .order-footer {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 799px) {
+            .orders-container {
+                grid-template-columns: 1fr;
+            }
+
+            .orders-section {
+                padding: 40px 20px;
+            }
+
+            .profile-sidebar {
+                margin-bottom: 30px;
+            }
+        }
+    </style>
+    <link rel="icon" href="images/logo.png">
+</head>
+
+<body>
+    <!-- Header -->
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt="CARA Logo"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="sell.html">Sell</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li>
+                    <a href="cart.html">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li id="menu-toggle"><i class="fas fa-bars"></i></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="orders-section">
+        <div class="orders-header">
+            <h1>My Orders</h1>
+            <p>Track and manage your orders</p>
+        </div>
+
+        <!-- Not Logged In State -->
+        <div id="not-logged-in" class="not-logged-in" style="display: none;">
+            <i class="fas fa-user-lock"></i>
+            <h2>Please Log In</h2>
+            <p>You need to be logged in to view your orders</p>
+            <a href="login.html" class="login-link">Log In Now</a>
+        </div>
+
+        <!-- Orders Content -->
+        <div id="orders-main" class="orders-container" style="display: none;">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-name" id="sidebar-name">User Name</div>
+                <div class="profile-email" id="sidebar-email">user@email.com</div>
+
+                <ul class="profile-nav">
+                    <li><a href="profile.html"><i class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="profile.html#listings"><i class="fas fa-tags"></i> My Listings</a></li>
+                    <li><a href="orders.html" class="active"><i class="fas fa-box"></i> My Orders</a></li>
+                    <li><a href="#" onclick="auth.logout(); return false;"><i class="fas fa-sign-out-alt"></i>
+                            Logout</a></li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <div class="orders-content">
+                <div class="content-header">
+                    <h2>Order History</h2>
+                    <div class="orders-filter">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="confirmed">Active</button>
+                        <button class="filter-btn" data-filter="delivered">Delivered</button>
+                        <button class="filter-btn" data-filter="cancelled">Cancelled</button>
+                    </div>
+                </div>
+
+                <!-- Loading State -->
+                <div id="orders-loading" class="loading">
+                    <i class="fas fa-spinner"></i>
+                    <p>Loading your orders...</p>
+                </div>
+
+                <!-- Empty State -->
+                <div id="empty-orders" class="empty-orders" style="display: none;">
+                    <i class="fas fa-shopping-bag"></i>
+                    <h3>No Orders Yet</h3>
+                    <p>You haven't placed any orders yet. Start shopping now!</p>
+                    <a href="Shop.html" class="shop-btn">Start Shopping</a>
+                </div>
+
+                <!-- Orders List -->
+                <div id="orders-list"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="CARA Logo">
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Email:</strong> contact@cara.com</p>
+            <p><strong>Phone:</strong> +1 123 456 7890</p>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="#">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="signin.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="images/app.jpg" alt="App Store">
+                <img src="images/play.jpg" alt="Google Play">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="images/pay.png" alt="Payment Methods">
+        </div>
+        <div class="copyright">
+            <p>© 2024 CARA - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let allOrders = [];
+        let currentFilter = 'all';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+            setupFilters();
+        });
+
+        async function checkAuth() {
+            const token = localStorage.getItem('token');
+            const userData = localStorage.getItem('user');
+
+            if (!token || !userData) {
+                document.getElementById('not-logged-in').style.display = 'block';
+                document.getElementById('orders-main').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('not-logged-in').style.display = 'none';
+            document.getElementById('orders-main').style.display = 'grid';
+
+            // Load user data
+            const user = JSON.parse(userData);
+            document.getElementById('sidebar-name').textContent = user.name || 'User';
+            document.getElementById('sidebar-email').textContent = user.email || '';
+
+            // Fetch orders
+            await fetchOrders();
+        }
+
+        async function fetchOrders() {
+            const loadingEl = document.getElementById('orders-loading');
+            const emptyEl = document.getElementById('empty-orders');
+            const listEl = document.getElementById('orders-list');
+
+            loadingEl.style.display = 'block';
+            emptyEl.style.display = 'none';
+            listEl.innerHTML = '';
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/orders', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+
+                loadingEl.style.display = 'none';
+
+                if (data.success && data.data.length > 0) {
+                    allOrders = data.data;
+                    renderOrders(allOrders);
+                } else {
+                    emptyEl.style.display = 'block';
+                }
+            } catch (error) {
+                loadingEl.style.display = 'none';
+                emptyEl.style.display = 'block';
+                console.error('Error fetching orders:', error);
+            }
+        }
+
+        function renderOrders(orders) {
+            const listEl = document.getElementById('orders-list');
+            const emptyEl = document.getElementById('empty-orders');
+
+            if (orders.length === 0) {
+                listEl.innerHTML = '';
+                emptyEl.style.display = 'block';
+                return;
+            }
+
+            emptyEl.style.display = 'none';
+            listEl.innerHTML = orders.map(order => `
+                <div class="order-card">
+                    <div class="order-header">
+                        <div class="order-info">
+                            <div class="order-info-item">
+                                <span class="label">Order Number</span>
+                                <span class="value">${order.orderNumber}</span>
+                            </div>
+                            <div class="order-info-item">
+                                <span class="label">Date</span>
+                                <span class="value">${new Date(order.createdAt).toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+            })}</span>
+                            </div>
+                            <div class="order-info-item">
+                                <span class="label">Items</span>
+                                <span class="value">${order.items.length} item${order.items.length > 1 ? 's' : ''}</span>
+                            </div>
+                        </div>
+                        <span class="order-status ${order.orderStatus}">${order.orderStatus}</span>
+                    </div>
+                    <div class="order-items">
+                        ${order.items.slice(0, 3).map(item => `
+                            <div class="order-item">
+                                <img src="${item.image || 'images/product-placeholder.jpg'}" alt="${item.name}">
+                                <div class="item-details">
+                                    <h4>${item.name}</h4>
+                                    <p class="brand">${item.brand || ''}</p>
+                                    <p class="size-qty">Size: ${item.size} | Qty: ${item.quantity}</p>
+                                </div>
+                                <div class="item-price">$${(item.price * item.quantity).toFixed(2)}</div>
+                            </div>
+                        `).join('')}
+                        ${order.items.length > 3 ? `<p style="color: #888; padding: 10px 0;">+ ${order.items.length - 3} more item(s)</p>` : ''}
+                    </div>
+                    <div class="order-footer">
+                        <div class="order-total">
+                            Total: <span>$${order.totalAmount.toFixed(2)}</span>
+                        </div>
+                        <div class="order-actions">
+                            ${['pending', 'confirmed'].includes(order.orderStatus) ?
+                    `<button class="action-btn danger" onclick="cancelOrder('${order._id}')">Cancel Order</button>` : ''}
+                            ${order.orderStatus === 'shipped' ?
+                    `<button class="action-btn primary">Track Order</button>` : ''}
+                            ${order.orderStatus === 'delivered' ?
+                    `<button class="action-btn secondary">Reorder</button>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function setupFilters() {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    currentFilter = btn.dataset.filter;
+                    filterOrders();
+                });
+            });
+        }
+
+        function filterOrders() {
+            let filtered = allOrders;
+
+            if (currentFilter === 'confirmed') {
+                filtered = allOrders.filter(o => ['pending', 'confirmed', 'processing', 'shipped'].includes(o.orderStatus));
+            } else if (currentFilter === 'delivered') {
+                filtered = allOrders.filter(o => o.orderStatus === 'delivered');
+            } else if (currentFilter === 'cancelled') {
+                filtered = allOrders.filter(o => o.orderStatus === 'cancelled');
+            }
+
+            renderOrders(filtered);
+        }
+
+        function cancelOrder(orderId) {
+            showCustomModal({
+                type: 'warning',
+                title: 'Cancel Order?',
+                message: 'Are you sure you want to cancel this order? This action cannot be undone.',
+                confirmText: 'Yes, Cancel',
+                onConfirm: async () => {
+                    try {
+                        const token = localStorage.getItem('token');
+                        const response = await fetch(`/api/orders/${orderId}/cancel`, {
+                            method: 'PUT',
+                            headers: { 'Authorization': `Bearer ${token}` }
+                        });
+                        const data = await response.json();
+
+                        if (data.success) {
+                            showCustomModal({ type: 'success', title: 'Cancelled', message: 'Your order has been cancelled.' });
+                            fetchOrders();
+                        } else {
+                            showCustomModal({ type: 'warning', title: 'Error', message: data.message || 'Could not cancel order' });
+                        }
+                    } catch (error) {
+                        showCustomModal({ type: 'warning', title: 'Error', message: 'Network error cancelling order' });
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - CARA Fashion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo.png">
+</head>
+
+<body>
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt="CARA Logo"></a>
+        <ul id="navbar">
+            <li><a href="index.html">Home</a></li>
+            <li><a class="active" href="Shop.html">Shop</a></li>
+            <li><a href="sell.html">Sell</a></li>
+            <li><a href="login.html">Login</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li id="lg-bag">
+                <a href="cart.html" class="cart-link">
+                    <i class="fa-solid fa-cart-shopping"></i>
+                    <span class="cart-count">0</span>
+                </a>
+            </li>
+            <a href="#" id="close"><i class="fas fa-times"></i></a>
+        </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section id="product-details" class="section-p1">
+        <div class="single-pro-image">
+            <img src="images/Products/f1.jpg" width="100%" id="MainImg" alt="Product Image">
+            <div class="small-img-group">
+                <div class="small-img-col">
+                    <img src="images/Products/f1.jpg" width="100%" class="small-img">
+                </div>
+                <div class="small-img-col">
+                    <img src="images/Products/f2.jpg" width="100%" class="small-img">
+                </div>
+                <div class="small-img-col">
+                    <img src="images/Products/f3.jpg" width="100%" class="small-img">
+                </div>
+                <div class="small-img-col">
+                    <img src="images/Products/f4.jpg" width="100%" class="small-img">
+                </div>
+            </div>
+        </div>
+
+        <div class="single-pro-details">
+            <h6 id="product-brand">Home / T-Shirt</h6>
+            <h4 id="product-name">Men's Fashion T-Shirt</h4>
+            <h2 id="product-price">₹7145.00</h2>
+
+            <div id="size-wrapper">
+                <!-- Size buttons will be injected here -->
+                <button class="size-btn">S</button>
+                <button class="size-btn">M</button>
+                <button class="size-btn">L</button>
+                <button class="size-btn">XL</button>
+            </div>
+
+            <div class="actions-group">
+                <div class="quantity-input-group">
+                    <button class="qty-control" onclick="updateQuantity(-1)">-</button>
+                    <input type="number" id="quantity-input" value="1" min="1" max="10" readonly>
+                    <button class="qty-control" onclick="updateQuantity(1)">+</button>
+                </div>
+                <button class="normal" id="add-to-cart-btn">Add To Cart</button>
+            </div>
+
+            <h4>Product Details</h4>
+            <span id="product-description">Stay stylish with this bold short-sleeve shirt! Made from
+                lightweight, breathable fabric, it's perfect for casual wear or vacations.
+                The eye-catching abstract floral print adds a trendy touch.</span>
+        </div>
+    </section>
+
+    <section id="prouct1" class="section-p1">
+        <h2>Featured Products</h2>
+        <p>You may also like</p>
+        <div class="pro-container" id="featured-products">
+            <!-- Products will be loaded dynamically -->
+            <div class="loading-placeholder">
+                <i class="fas fa-spinner fa-spin"></i>
+                <p>Loading products...</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="CARA">
+            <h4>Contact</h4>
+            <p><strong>Address: </strong> Road, Near By Patkar Varde College, Goregaon (W), Mumbai- 400 104</p>
+            <p><strong>Phone: </strong> +91 8591292225 / +91 9619419434</p>
+            <p><strong>Hours: </strong> 10:00 - 22:00, Mon - Sat</p>
+            <div class="follow">
+                <h4>Follow us</h4>
+                <div class="icon">
+                    <i class="fa-brands fa-facebook-f"></i>
+                    <i class="fa-brands fa-twitter"></i>
+                    <i class="fa-brands fa-instagram"></i>
+                    <i class="fa-brands fa-pinterest-p"></i>
+                    <i class="fa-brands fa-youtube"></i>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>Account</h4>
+            <a href="signin.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="images/pay/app.jpg" alt="App Store">
+                <img src="images/pay/play.jpg" alt="Google Play">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="images/pay/pay.png" alt="Payment Methods">
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - CARA Fashion</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .payment-section {
+            padding: 80px 20px 60px;
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 60vh;
+        }
+
+        .payment-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .payment-header .icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #088178, #0a9688);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .payment-header .icon i {
+            font-size: 2rem;
+            color: white;
+        }
+
+        .payment-header h1 {
+            font-size: 1.8rem;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .payment-header p {
+            color: #666;
+        }
+
+        .payment-amount {
+            text-align: center;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .payment-amount .label {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .payment-amount .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #088178;
+        }
+
+        /* Card Form */
+        .card-form {
+            margin-bottom: 30px;
+        }
+
+        .card-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .card-form label {
+            display: block;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .card-form input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .card-form input:focus {
+            outline: none;
+            border-color: #088178;
+            box-shadow: 0 0 0 4px rgba(8, 129, 120, 0.1);
+        }
+
+        .card-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .card-icons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .card-icons img {
+            height: 30px;
+            opacity: 0.7;
+        }
+
+        /* UPI Form */
+        .upi-form {
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .upi-apps {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .upi-app {
+            padding: 15px 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .upi-app:hover,
+        .upi-app.selected {
+            border-color: #088178;
+            background: rgba(8, 129, 120, 0.05);
+        }
+
+        .upi-app i {
+            font-size: 2rem;
+            color: #088178;
+            margin-bottom: 5px;
+        }
+
+        .upi-app span {
+            display: block;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        /* Processing Animation */
+        .processing-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .processing-overlay.show {
+            display: flex;
+        }
+
+        .processing-spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid #f0f0f0;
+            border-top-color: #088178;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .processing-text {
+            font-size: 1.2rem;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .processing-subtext {
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        /* Pay Button */
+        .pay-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #088178, #0a9688);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pay-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(8, 129, 120, 0.35);
+        }
+
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 20px;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .secure-badge i {
+            color: #088178;
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #088178;
+        }
+
+        @media (max-width: 480px) {
+            .payment-section {
+                padding: 40px 15px;
+            }
+
+            .payment-card {
+                padding: 25px;
+            }
+
+            .card-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="icon" href="images/logo.png">
+</head>
+
+<body>
+    <!-- Header -->
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt="CARA Logo"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="sell.html">Sell</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag">
+                    <a href="cart.html" class="cart-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <a href="#" id="close"><i class="fas fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <!-- Payment Section -->
+    <section class="payment-section">
+        <div class="payment-card">
+            <div class="payment-header">
+                <div class="icon">
+                    <i class="fas fa-credit-card" id="payment-icon"></i>
+                </div>
+                <h1 id="payment-title">Card Payment</h1>
+                <p>Complete your secure payment</p>
+            </div>
+
+            <div class="payment-amount">
+                <div class="label">Amount to Pay</div>
+                <div class="amount" id="payment-amount">$0.00</div>
+            </div>
+
+            <!-- Card Form -->
+            <div class="card-form" id="card-form">
+                <div class="form-group">
+                    <label>Card Number</label>
+                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                </div>
+                <div class="form-group">
+                    <label>Cardholder Name</label>
+                    <input type="text" id="cardName" placeholder="John Doe">
+                </div>
+                <div class="card-row">
+                    <div class="form-group">
+                        <label>Expiry Date</label>
+                        <input type="text" id="cardExpiry" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div class="form-group">
+                        <label>CVV</label>
+                        <input type="text" id="cardCvv" placeholder="123" maxlength="3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- UPI Form -->
+            <div class="upi-form" id="upi-form">
+                <div class="upi-apps">
+                    <div class="upi-app selected" onclick="selectUpi(this)">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>GPay</span>
+                    </div>
+                    <div class="upi-app" onclick="selectUpi(this)">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>PhonePe</span>
+                    </div>
+                    <div class="upi-app" onclick="selectUpi(this)">
+                        <i class="fas fa-mobile-alt"></i>
+                        <span>Paytm</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>UPI ID</label>
+                    <input type="text" id="upiId" placeholder="yourname@upi">
+                </div>
+            </div>
+
+            <!-- Net Banking Form -->
+            <div class="netbanking-form" id="netbanking-form" style="display: none;">
+                <div class="form-group">
+                    <label>Select Your Bank</label>
+                    <select id="bankSelect"
+                        style="width: 100%; padding: 15px; border: 2px solid #e0e0e0; border-radius: 10px; font-size: 1rem;">
+                        <option value="">Select Bank</option>
+                        <option value="sbi">State Bank of India</option>
+                        <option value="hdfc">HDFC Bank</option>
+                        <option value="icici">ICICI Bank</option>
+                        <option value="axis">Axis Bank</option>
+                        <option value="kotak">Kotak Mahindra Bank</option>
+                        <option value="pnb">Punjab National Bank</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="pay-btn" onclick="processPayment()">
+                <i class="fas fa-lock"></i>
+                <span>Pay Securely</span>
+            </button>
+
+            <div class="secure-badge">
+                <i class="fas fa-shield-alt"></i>
+                <span>256-bit SSL Encrypted</span>
+            </div>
+
+            <a href="checkout.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Back to Checkout
+            </a>
+        </div>
+    </section>
+
+    <!-- Processing Overlay -->
+    <div class="processing-overlay" id="processing-overlay">
+        <div class="processing-spinner"></div>
+        <div class="processing-text">Processing Payment...</div>
+        <div class="processing-subtext">Please do not close this window</div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let orderDetails = null;
+        let paymentMethod = 'card';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load pending order
+            const pending = localStorage.getItem('pendingOrder');
+            if (!pending) {
+                window.location.href = 'checkout.html';
+                return;
+            }
+
+            orderDetails = JSON.parse(pending);
+            paymentMethod = orderDetails.paymentMethod;
+
+            // Calculate total
+            const subtotal = orderDetails.cart.totalAmount;
+            const shipping = subtotal > 50 ? 0 : 5.99;
+            const tax = subtotal * 0.18;
+            const total = subtotal + shipping + tax;
+
+            document.getElementById('payment-amount').textContent = `$${total.toFixed(2)}`;
+
+            // Show appropriate form
+            updatePaymentForm();
+
+            // Format card number input
+            document.getElementById('cardNumber').addEventListener('input', function (e) {
+                let value = e.target.value.replace(/\s/g, '').replace(/\D/g, '');
+                let formatted = value.match(/.{1,4}/g)?.join(' ') || value;
+                e.target.value = formatted;
+            });
+
+            // Format expiry date
+            document.getElementById('cardExpiry').addEventListener('input', function (e) {
+                let value = e.target.value.replace(/\D/g, '');
+                if (value.length >= 2) {
+                    value = value.slice(0, 2) + '/' + value.slice(2);
+                }
+                e.target.value = value;
+            });
+        });
+
+        function updatePaymentForm() {
+            const cardForm = document.getElementById('card-form');
+            const upiForm = document.getElementById('upi-form');
+            const netbankingForm = document.getElementById('netbanking-form');
+            const icon = document.getElementById('payment-icon');
+            const title = document.getElementById('payment-title');
+
+            cardForm.style.display = 'none';
+            upiForm.style.display = 'none';
+            netbankingForm.style.display = 'none';
+
+            if (paymentMethod === 'card') {
+                cardForm.style.display = 'block';
+                icon.className = 'fas fa-credit-card';
+                title.textContent = 'Card Payment';
+            } else if (paymentMethod === 'upi') {
+                upiForm.style.display = 'block';
+                icon.className = 'fas fa-mobile-alt';
+                title.textContent = 'UPI Payment';
+            } else if (paymentMethod === 'netbanking') {
+                netbankingForm.style.display = 'block';
+                icon.className = 'fas fa-university';
+                title.textContent = 'Net Banking';
+            }
+        }
+
+        function selectUpi(element) {
+            document.querySelectorAll('.upi-app').forEach(app => app.classList.remove('selected'));
+            element.classList.add('selected');
+        }
+
+        async function processPayment() {
+            // Show processing overlay
+            document.getElementById('processing-overlay').classList.add('show');
+
+            // Simulate payment processing (2-4 seconds)
+            const processingTime = 2000 + Math.random() * 2000;
+
+            await new Promise(resolve => setTimeout(resolve, processingTime));
+
+            // Create order
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        shippingAddress: orderDetails.shippingAddress,
+                        paymentMethod: paymentMethod
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Update payment status to paid for non-COD
+                    data.data.paymentStatus = 'paid';
+
+                    // Store order info
+                    localStorage.setItem('lastOrder', JSON.stringify(data.data));
+                    localStorage.removeItem('pendingOrder');
+
+                    // Redirect to success page
+                    window.location.href = 'order-success.html';
+                } else {
+                    document.getElementById('processing-overlay').classList.remove('show');
+                    alert(data.message || 'Payment failed. Please try again.');
+                }
+            } catch (error) {
+                document.getElementById('processing-overlay').classList.remove('show');
+                alert('Error processing payment. Please try again.');
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Confirmed - CARA Fashion</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .success-section {
+            padding: 80px 20px 60px;
+            max-width: 700px;
+            margin: 0 auto;
+            min-height: 60vh;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: 0 15px 60px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 30px;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-icon i {
+            font-size: 3.5rem;
+            color: white;
+        }
+
+        .success-title {
+            font-size: 2.2rem;
+            color: #222;
+            margin-bottom: 15px;
+        }
+
+        .success-message {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 35px;
+        }
+
+        .order-info {
+            background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 35px;
+        }
+
+        .order-info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+
+        .order-info-row:last-child {
+            border-bottom: none;
+        }
+
+        .order-info-row .label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .order-info-row .value {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .order-info-row .value.highlight {
+            color: #088178;
+            font-size: 1.1rem;
+        }
+
+        .delivery-box {
+            background: linear-gradient(135deg, #088178, #0a9688);
+            border-radius: 16px;
+            padding: 25px;
+            color: white;
+            margin-bottom: 35px;
+        }
+
+        .delivery-box i {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .delivery-box h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .delivery-box p {
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .delivery-date {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-top: 10px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 15px 35px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-btn.primary {
+            background: linear-gradient(135deg, #088178, #0a9688);
+            color: white;
+        }
+
+        .action-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 129, 120, 0.35);
+        }
+
+        .action-btn.secondary {
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .action-btn.secondary:hover {
+            background: #e8e8e8;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            top: -20px;
+            animation: confettiFall 3s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Order items preview */
+        .order-items-preview {
+            margin: 25px 0;
+            padding: 20px;
+            background: #fafafa;
+            border-radius: 12px;
+        }
+
+        .order-items-preview h4 {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .preview-item {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+        }
+
+        .preview-item:last-child {
+            border-bottom: none;
+        }
+
+        .preview-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .preview-item-info {
+            flex: 1;
+        }
+
+        .preview-item-info h5 {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 3px;
+        }
+
+        .preview-item-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+    </style>
+    <link rel="icon" href="images/logo.png">
+</head>
+
+<body>
+    <!-- Header -->
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt="CARA Logo"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="sell.html">Sell</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag">
+                    <a href="cart.html" class="cart-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <a href="#" id="close"><i class="fas fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <!-- Success Section -->
+    <section class="success-section">
+        <div class="success-card">
+            <div class="success-icon">
+                <i class="fas fa-check"></i>
+            </div>
+
+            <h1 class="success-title">Order Confirmed!</h1>
+            <p class="success-message">Thank you for your purchase. Your order has been placed successfully.</p>
+
+            <div class="order-info">
+                <div class="order-info-row">
+                    <span class="label">Order Number</span>
+                    <span class="value highlight" id="order-number">-</span>
+                </div>
+                <div class="order-info-row">
+                    <span class="label">Order Date</span>
+                    <span class="value" id="order-date">-</span>
+                </div>
+                <div class="order-info-row">
+                    <span class="label">Payment Method</span>
+                    <span class="value" id="payment-method">-</span>
+                </div>
+                <div class="order-info-row">
+                    <span class="label">Total Amount</span>
+                    <span class="value highlight" id="total-amount">-</span>
+                </div>
+            </div>
+
+            <div id="items-preview" class="order-items-preview"></div>
+
+            <div class="delivery-box">
+                <i class="fas fa-truck"></i>
+                <h3>Estimated Delivery</h3>
+                <p>Your order will arrive by</p>
+                <div class="delivery-date" id="delivery-date">-</div>
+            </div>
+
+            <div class="action-buttons">
+                <a href="orders.html" class="action-btn primary">
+                    <i class="fas fa-box"></i> View My Orders
+                </a>
+                <a href="Shop.html" class="action-btn secondary">
+                    <i class="fas fa-shopping-bag"></i> Continue Shopping
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="CARA Logo">
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Email:</strong> contact@cara.com</p>
+            <p><strong>Phone:</strong> +1 123 456 7890</p>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="#">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="signin.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="orders.html">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="images/app.jpg" alt="App Store">
+                <img src="images/play.jpg" alt="Google Play">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="images/pay.png" alt="Payment Methods">
+        </div>
+        <div class="copyright">
+            <p>© 2024 CARA - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            loadOrderDetails();
+            createConfetti();
+        });
+
+        function loadOrderDetails() {
+            const orderData = localStorage.getItem('lastOrder');
+
+            if (!orderData) {
+                window.location.href = 'Shop.html';
+                return;
+            }
+
+            const order = JSON.parse(orderData);
+
+            // Order number
+            document.getElementById('order-number').textContent = order.orderNumber || 'ORD' + Date.now();
+
+            // Order date
+            const orderDate = new Date(order.createdAt || Date.now());
+            document.getElementById('order-date').textContent = orderDate.toLocaleDateString('en-IN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Payment method
+            const paymentMethods = {
+                'cod': 'Cash on Delivery',
+                'card': 'Credit/Debit Card',
+                'upi': 'UPI',
+                'netbanking': 'Net Banking'
+            };
+            document.getElementById('payment-method').textContent = paymentMethods[order.paymentMethod] || 'Online';
+
+            // Total amount
+            document.getElementById('total-amount').textContent = `$${order.totalAmount.toFixed(2)}`;
+
+            // Delivery date (random 3-7 days)
+            const deliveryDays = 3 + Math.floor(Math.random() * 5);
+            const deliveryDate = new Date();
+            deliveryDate.setDate(deliveryDate.getDate() + deliveryDays);
+            document.getElementById('delivery-date').textContent = deliveryDate.toLocaleDateString('en-IN', {
+                weekday: 'long',
+                month: 'long',
+                day: 'numeric'
+            });
+
+            // Order items preview
+            if (order.items && order.items.length > 0) {
+                const preview = document.getElementById('items-preview');
+                preview.innerHTML = `
+                    <h4>${order.items.length} item${order.items.length > 1 ? 's' : ''} ordered</h4>
+                    ${order.items.slice(0, 3).map(item => `
+                        <div class="preview-item">
+                            <img src="${item.image || 'images/Products/f1.jpg'}" alt="${item.name}">
+                            <div class="preview-item-info">
+                                <h5>${item.name}</h5>
+                                <p>Size: ${item.size} | Qty: ${item.quantity}</p>
+                            </div>
+                        </div>
+                    `).join('')}
+                    ${order.items.length > 3 ? `<p style="color: #888; margin-top: 10px; text-align: center;">+ ${order.items.length - 3} more item(s)</p>` : ''}
+                `;
+            }
+
+            // Clear the stored order
+            localStorage.removeItem('lastOrder');
+        }
+
+        function createConfetti() {
+            const colors = ['#088178', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
+
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + 'vw';
+                    confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDuration = (2 + Math.random() * 2) + 's';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 4000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+
+</html>

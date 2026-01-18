@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - CARA Fashion</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Profile Page Styles */
+        .profile-section {
+            padding: 80px 20px 60px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .profile-header h1 {
+            font-size: 2.5rem;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .profile-header p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        .profile-container {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 30px;
+        }
+
+        /* Sidebar */
+        .profile-sidebar {
+            background: linear-gradient(135deg, #088178 0%, #0a9688 100%);
+            border-radius: 16px;
+            padding: 30px;
+            color: white;
+            height: fit-content;
+            box-shadow: 0 10px 40px rgba(8, 129, 120, 0.3);
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 3rem;
+            border: 4px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .profile-name {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .profile-email {
+            text-align: center;
+            opacity: 0.9;
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .stat-box .number {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .stat-box .label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+        }
+
+        .profile-nav {
+            list-style: none;
+        }
+
+        .profile-nav li {
+            margin-bottom: 8px;
+        }
+
+        .profile-nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: 10px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        .profile-nav a:hover,
+        .profile-nav a.active {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .profile-nav a i {
+            width: 20px;
+        }
+
+        /* Main Content */
+        .profile-content {
+            background: white;
+            border-radius: 16px;
+            padding: 35px;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .content-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .content-header h2 {
+            font-size: 1.5rem;
+            color: #222;
+        }
+
+        .edit-btn {
+            background: linear-gradient(135deg, #088178, #0a9688);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .edit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(8, 129, 120, 0.3);
+        }
+
+        /* Form Styles */
+        .profile-form {
+            display: grid;
+            gap: 25px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            padding: 14px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #fafafa;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #088178;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(8, 129, 120, 0.1);
+        }
+
+        .form-group input:disabled {
+            background: #f5f5f5;
+            color: #666;
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .save-btn {
+            background: linear-gradient(135deg, #088178, #0a9688);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .save-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 129, 120, 0.35);
+        }
+
+        .cancel-btn {
+            background: #f0f0f0;
+            color: #666;
+            border: none;
+            padding: 14px 35px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cancel-btn:hover {
+            background: #e0e0e0;
+        }
+
+        /* Password Section */
+        .password-section {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #f0f0f0;
+        }
+
+        .password-section h3 {
+            color: #222;
+            margin-bottom: 20px;
+        }
+
+        /* Alert Messages */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: none;
+        }
+
+        .alert.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        /* Not Logged In */
+        .not-logged-in {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .not-logged-in i {
+            font-size: 5rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+
+        .not-logged-in h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .not-logged-in p {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .login-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #088178, #0a9688);
+            color: white;
+            padding: 14px 40px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .login-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(8, 129, 120, 0.35);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .profile-section {
+                padding: 40px 20px;
+            }
+
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-sidebar {
+                order: -1;
+                margin-bottom: 30px;
+            }
+        }
+
+        /* Enhanced Sidebar Look */
+        .profile-sidebar {
+            background: linear-gradient(135deg, #088178 0%, #0a9688 100%);
+            border-radius: 20px;
+            padding: 30px;
+            color: white;
+            height: fit-content;
+            box-shadow: 0 20px 60px rgba(8, 129, 120, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .profile-sidebar:hover {
+            transform: translateY(-5px);
+        }
+
+
+
+        /* Listings Grid */
+        .listings-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .listing-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .listing-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .listing-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .listing-info {
+            padding: 15px;
+        }
+
+        .listing-price {
+            color: #088178;
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .listing-stock {
+            font-size: 12px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .delete-btn-card {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .delete-btn-card:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+
+        .sold-badge {
+            background: #088178;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 10px;
+            position: absolute;
+            top: 10px;
+            left: 10px;
+        }
+    </style>
+    <link rel="icon" href="images/logo.png">
+</head>
+
+<body>
+    <!-- Header -->
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt="CARA Logo"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a href="sell.html">Sell</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li>
+                    <a href="cart.html">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <li id="menu-toggle"><i class="fas fa-bars"></i></li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="profile-header">
+            <h1>My Profile</h1>
+            <p>Manage your account information</p>
+        </div>
+
+        <!-- Not Logged In State -->
+        <div id="not-logged-in" class="not-logged-in" style="display: none;">
+            <i class="fas fa-user-lock"></i>
+            <h2>Please Log In</h2>
+            <p>You need to be logged in to view your profile</p>
+            <a href="login.html" class="login-link">Log In Now</a>
+        </div>
+
+        <!-- Profile Content -->
+        <div id="profile-main" class="profile-container" style="display: none;">
+            <!-- Sidebar -->
+            <div class="profile-sidebar">
+                <div class="profile-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="profile-name" id="sidebar-name">User Name</div>
+                <div class="profile-email" id="sidebar-email">user@email.com</div>
+
+                <div class="profile-stats">
+                    <div class="stat-box">
+                        <div class="number" id="total-orders">0</div>
+                        <div class="label">Orders</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="number" id="member-since">2024</div>
+                        <div class="label">Member</div>
+                    </div>
+                    <div class="stat-box"
+                        style="grid-column: span 2; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.2);">
+                        <div class="number">$<span id="wallet-balance">0.00</span></div>
+                        <div class="label">Wallet Balance</div>
+                    </div>
+                </div>
+
+                <ul class="profile-nav">
+                    <li><a href="#" onclick="showSection('profile'); return false;" id="nav-profile" class="active"><i
+                                class="fas fa-user"></i> Profile</a></li>
+                    <li><a href="#" onclick="showSection('listings'); return false;" id="nav-listings"><i
+                                class="fas fa-tags"></i> My Listings</a></li>
+                    <li><a href="orders.html"><i class="fas fa-box"></i> My Orders</a></li>
+                    <li><a href="#" onclick="auth.logout(); return false;"><i class="fas fa-sign-out-alt"></i>
+                            Logout</a></li>
+                </ul>
+            </div>
+
+            <!-- Main Content -->
+            <!-- Main Content -->
+            <div class="profile-content">
+
+                <!-- PROFILE VIEW -->
+                <div id="view-profile">
+                    <div class="content-header">
+                        <h2>Personal Information</h2>
+                        <button class="edit-btn" id="edit-toggle" onclick="toggleEdit()">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                    </div>
+
+                    <div id="alert-box" class="alert"></div>
+
+                    <form id="profile-form" class="profile-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" disabled>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone" disabled>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <textarea id="address" name="address" disabled placeholder="Enter your address"></textarea>
+                        </div>
+
+                        <div class="form-actions" id="form-actions" style="display: none;">
+                            <button type="submit" class="save-btn">Save Changes</button>
+                            <button type="button" class="cancel-btn" onclick="cancelEdit()">Cancel</button>
+                        </div>
+                    </form>
+
+                    <!-- Password Change Section -->
+                    <div class="password-section">
+                        <h3>Change Password</h3>
+                        <form id="password-form" class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="current-password">Current Password</label>
+                                    <input type="password" id="current-password" name="currentPassword">
+                                </div>
+                                <div class="form-group">
+                                    <label for="new-password">New Password</label>
+                                    <input type="password" id="new-password" name="newPassword">
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="save-btn">Update Password</button>
+                            </div>
+                        </form>
+                    </div>
+                </div> <!-- End Profile View -->
+
+                <!-- LISTINGS VIEW -->
+                <div id="view-listings" style="display: none;">
+                    <div class="content-header">
+                        <h2>My Listings</h2>
+                        <a href="sell.html" class="edit-btn" style="text-decoration: none;">
+                            <i class="fas fa-plus"></i> Add New
+                        </a>
+                    </div>
+                    <div id="listings-loader" style="text-align: center; display: none;">
+                        <i class="fas fa-spinner fa-spin fa-2x"></i>
+                    </div>
+                    <div id="listings-container" class="listings-grid">
+                        <!-- Listings injected here -->
+                    </div>
+                    <div id="no-listings" style="text-align: center; color: #666; display: none; margin-top: 30px;">
+                        <i class="fas fa-box-open fa-3x" style="color: #ccc; margin-bottom: 15px;"></i>
+                        <p>You haven't listed any products yet.</p>
+                        <a href="sell.html" style="color: #088178; font-weight: 600;">Start Selling</a>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="CARA Logo">
+            <h4>Contact</h4>
+            <p><strong>Address:</strong> 562 Wellington Road, Street 32, San Francisco</p>
+            <p><strong>Email:</strong> contact@cara.com</p>
+            <p><strong>Phone:</strong> +1 123 456 7890</p>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="#">About Us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="#">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="signin.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="col install">
+            <h4>Install App</h4>
+            <p>From App Store or Google Play</p>
+            <div class="row">
+                <img src="images/app.jpg" alt="App Store">
+                <img src="images/play.jpg" alt="Google Play">
+            </div>
+            <p>Secured Payment Gateways</p>
+            <img src="images/pay.png" alt="Payment Methods">
+        </div>
+        <div class="copyright">
+            <p>© 2024 CARA - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        let isEditing = false;
+        let originalData = {};
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkAuth();
+
+            // Check hash to see if we should open listings tab
+            if (window.location.hash === '#listings') {
+                showSection('listings');
+            }
+        });
+
+        async function checkAuth() {
+            const token = localStorage.getItem('token');
+            const userData = localStorage.getItem('user');
+
+            if (!token || !userData) {
+                document.getElementById('not-logged-in').style.display = 'block';
+                document.getElementById('profile-main').style.display = 'none';
+                return;
+            }
+
+            document.getElementById('not-logged-in').style.display = 'none';
+            document.getElementById('profile-main').style.display = 'grid';
+
+            // Load user data initial view (cached)
+            const user = JSON.parse(userData);
+            loadUserData(user);
+
+            // Fetch fresh data from server (to update wallet/stats)
+            fetchFreshUserData(token);
+
+            // Fetch orders count
+            fetchOrdersCount();
+        }
+
+        async function fetchFreshUserData(token) {
+            try {
+                const response = await fetch('/api/auth/me', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    // Update local storage
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    // Update UI
+                    loadUserData(data.user);
+                }
+            } catch (error) {
+                console.error('Failed to fetch fresh user data');
+            }
+        }
+
+        function loadUserData(user) {
+            // Sidebar
+            document.getElementById('sidebar-name').textContent = user.name || 'User';
+            document.getElementById('sidebar-email').textContent = user.email || '';
+
+            // Member since year
+            const createdAt = user.createdAt ? new Date(user.createdAt) : new Date();
+            document.getElementById('member-since').textContent = createdAt.getFullYear();
+
+            // Wallet
+            document.getElementById('wallet-balance').textContent = (user.walletBalance || 0).toFixed(2);
+
+            // Form fields
+            document.getElementById('name').value = user.name || '';
+            document.getElementById('email').value = user.email || '';
+            document.getElementById('phone').value = user.phone || '';
+            document.getElementById('address').value = user.address || '';
+
+            // Save original data for cancel
+            originalData = { ...user };
+        }
+
+        async function fetchOrdersCount() {
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/orders', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('total-orders').textContent = data.count || 0;
+                }
+            } catch (error) {
+                console.log('Could not fetch orders count');
+            }
+        }
+
+        function toggleEdit() {
+            isEditing = !isEditing;
+            const inputs = document.querySelectorAll('#profile-form input:not([type="email"]), #profile-form textarea');
+            const actions = document.getElementById('form-actions');
+            const editBtn = document.getElementById('edit-toggle');
+
+            if (isEditing) {
+                inputs.forEach(input => input.disabled = false);
+                actions.style.display = 'flex';
+                editBtn.innerHTML = '<i class="fas fa-times"></i> Cancel';
+            } else {
+                cancelEdit();
+            }
+        }
+
+        function cancelEdit() {
+            isEditing = false;
+            const inputs = document.querySelectorAll('#profile-form input, #profile-form textarea');
+            const actions = document.getElementById('form-actions');
+            const editBtn = document.getElementById('edit-toggle');
+
+            inputs.forEach(input => input.disabled = true);
+            actions.style.display = 'none';
+            editBtn.innerHTML = '<i class="fas fa-edit"></i> Edit';
+
+            // Restore original data
+            document.getElementById('name').value = originalData.name || '';
+            document.getElementById('phone').value = originalData.phone || '';
+            document.getElementById('address').value = originalData.address || '';
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert-box');
+            alert.textContent = message;
+            alert.className = `alert ${type} show`;
+            setTimeout(() => alert.classList.remove('show'), 5000);
+        }
+
+        // Profile form submission
+        document.getElementById('profile-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const token = localStorage.getItem('token');
+            const formData = {
+                name: document.getElementById('name').value,
+                phone: document.getElementById('phone').value,
+                address: document.getElementById('address').value
+            };
+
+            try {
+                const response = await fetch('/api/auth/profile', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Update local storage
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    originalData = { ...data.user };
+
+                    // Update sidebar
+                    document.getElementById('sidebar-name').textContent = data.user.name;
+
+                    showAlert('Profile updated successfully!', 'success');
+                    toggleEdit();
+
+                    // Update navbar
+                    if (typeof auth !== 'undefined') {
+                        auth.user = data.user;
+                        auth.updateNavbar();
+                    }
+                } else {
+                    showAlert(data.message || 'Error updating profile', 'error');
+                }
+            } catch (error) {
+                showAlert('Error connecting to server', 'error');
+            }
+        });
+
+        // Password form submission
+        document.getElementById('password-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const token = localStorage.getItem('token');
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+
+            if (!currentPassword || !newPassword) {
+                showAlert('Please fill in both password fields', 'error');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                showAlert('New password must be at least 6 characters', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/password', {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${token}`
+                    },
+                    body: JSON.stringify({ currentPassword, newPassword })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showAlert('Password updated successfully!', 'success');
+                    document.getElementById('current-password').value = '';
+                    document.getElementById('new-password').value = '';
+                } else {
+                    showAlert(data.message || 'Error updating password', 'error');
+                }
+            } catch (error) {
+                showAlert('Error connecting to server', 'error');
+            }
+        });
+
+        // ==========================================
+        // LISTINGS LOGIC
+        // ==========================================
+
+        function showSection(section) {
+            // Update Nav
+            document.querySelectorAll('.profile-nav a').forEach(el => el.classList.remove('active'));
+            document.getElementById(`nav-${section}`)?.classList.add('active');
+
+            // Update View
+            if (section === 'profile') {
+                document.getElementById('view-profile').style.display = 'block';
+                document.getElementById('view-listings').style.display = 'none';
+            } else if (section === 'listings') {
+                document.getElementById('view-profile').style.display = 'none';
+                document.getElementById('view-listings').style.display = 'block';
+                fetchListings();
+            }
+        }
+
+        async function fetchListings() {
+            const container = document.getElementById('listings-container');
+            const loader = document.getElementById('listings-loader');
+            const noListings = document.getElementById('no-listings');
+
+            container.innerHTML = '';
+            loader.style.display = 'block';
+            noListings.style.display = 'none';
+
+            try {
+                const token = localStorage.getItem('token');
+                const response = await fetch('/api/products/my-listings', {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await response.json();
+
+                loader.style.display = 'none';
+
+                if (data.success && data.data.length > 0) {
+                    renderListings(data.data);
+                } else {
+                    noListings.style.display = 'block';
+                }
+            } catch (error) {
+                loader.style.display = 'none';
+                console.error(error);
+                container.innerHTML = '<p>Error loading listings.</p>';
+            }
+        }
+
+        function renderListings(products) {
+            const container = document.getElementById('listings-container');
+            container.innerHTML = products.map(product => `
+                <div class="listing-card" id="product-${product._id}">
+                    ${product.sold > 0 ? `<span class="sold-badge">${product.sold} Sold</span>` : ''}
+                    <button class="delete-btn-card" onclick="deleteListing('${product._id}')" title="Delete Listing">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                    <img src="${product.images[0]}" class="listing-img" alt="${product.name}">
+                    <div class="listing-info">
+                        <h4>${product.name}</h4>
+                        <div class="listing-price">$${product.price.toFixed(2)}</div>
+                        <div class="listing-stock">
+                            Stock: <strong>${product.stock}</strong> left
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteListing(id) {
+            showCustomModal({
+                type: 'warning',
+                title: 'Delete Listing?',
+                message: 'Are you sure you want to remove this product? This action cannot be undone.',
+                confirmText: 'Yes, Delete',
+                onConfirm: async () => {
+                    try {
+                        const token = localStorage.getItem('token');
+                        const response = await fetch(`/api/products/${id}`, {
+                            method: 'DELETE',
+                            headers: { 'Authorization': `Bearer ${token}` }
+                        });
+                        const data = await response.json();
+
+                        if (data.success) {
+                            showCustomModal({ type: 'success', title: 'Deleted', message: 'Product removed successfully.' });
+                            // Remove from DOM with animation
+                            const el = document.getElementById(`product-${id}`);
+                            if (el) {
+                                el.style.opacity = '0';
+                                setTimeout(() => {
+                                    el.remove();
+                                    // Check if empty
+                                    if (document.querySelectorAll('.listing-card').length === 0) {
+                                        document.getElementById('no-listings').style.display = 'block';
+                                    }
+                                }, 300);
+                            }
+                        } else {
+                            showCustomModal({ type: 'warning', title: 'Error', message: data.message || 'Could not delete product' });
+                        }
+                    } catch (error) {
+                        showCustomModal({ type: 'warning', title: 'Error', message: 'Network error' });
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

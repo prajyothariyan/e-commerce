@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sell Your Product - CARA Fashion</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/logo.png">
+    <style>
+        .sell-header {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url("images/banner/sellbenner.jpeg");
+            /* Adjusted to likely exist or use fallback */
+            background-color: #088178;
+            width: 100%;
+            height: 40vh;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 14px;
+        }
+
+        .sell-header h2,
+        .sell-header p {
+            color: #fff;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        #sell-form-details {
+            padding: 40px 80px;
+            margin: 30px auto;
+            border: 1px solid #e1e1e1;
+            max-width: 800px;
+            border-radius: 20px;
+        }
+
+        #sell-form-details form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        #sell-form-details form span {
+            font-size: 12px;
+        }
+
+        #sell-form-details form h2 {
+            font-size: 26px;
+            line-height: 35px;
+            padding: 20px 0;
+        }
+
+        #sell-form-details form input,
+        #sell-form-details form select,
+        #sell-form-details form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            outline: none;
+            margin-bottom: 20px;
+            border: 1px solid #e1e1e1;
+            font-size: 14px;
+        }
+
+        #sell-form-details form button {
+            background-color: #088178;
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        #sell-form-details form button:hover {
+            background-color: #066660;
+        }
+
+        .upload-box {
+            border: 2px dashed #088178;
+            padding: 30px;
+            text-align: center;
+            width: 100%;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            background: #fdfdfd;
+            cursor: pointer;
+        }
+
+        .upload-box i {
+            font-size: 40px;
+            color: #088178;
+            margin-bottom: 10px;
+        }
+
+        .upload-box p {
+            font-size: 14px;
+            color: #666;
+        }
+
+        #image-preview {
+            max-width: 100%;
+            max-height: 300px;
+            margin-top: 10px;
+            display: none;
+            border-radius: 10px;
+        }
+
+        @media (max-width: 477px) {
+            #sell-form-details {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="header">
+        <a href="index.html"><img src="images/logo.png" class="logo" alt="CARA Logo"></a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Shop.html">Shop</a></li>
+                <li><a class="active" href="sell.html">Sell</a></li>
+                <li><a href="login.html">Login</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li id="lg-bag">
+                    <a href="cart.html" class="cart-link">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-count">0</span>
+                    </a>
+                </li>
+                <a href="#" id="close"><i class="fas fa-times"></i></a>
+            </ul>
+        </div>
+        <div id="mobile">
+            <a href="cart.html"><i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-count">0</span>
+            </a>
+            <i id="bar" class="fas fa-outdent"></i>
+        </div>
+    </section>
+
+    <section class="sell-header">
+        <h2>#SellWithCara</h2>
+        <p>Turn your closet into cash! List your products today.</p>
+    </section>
+
+    <section id="sell-form-details">
+        <form id="sell-form">
+            <span>START SELLING</span>
+            <h2>List Your Product</h2>
+
+            <label for="name">Product Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Vintage Denim Jacket" required>
+
+            <label for="brand">Brand</label>
+            <input type="text" id="brand" name="brand" placeholder="e.g. Levi's, Zara, or 'Handmade'" required>
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Select Category</option>
+                <option value="t-shirt">T-Shirt</option>
+                <option value="shirt">Shirt</option>
+                <option value="jeans">Jeans</option>
+                <option value="jacket">Jacket</option>
+                <option value="dress">Dress</option>
+                <option value="footwear">Footwear</option>
+                <option value="accessories">Accessories</option>
+            </select>
+
+            <label for="size">Size</label>
+            <select id="size" name="size" required>
+                <option value="M">Medium (M)</option>
+                <option value="S">Small (S)</option>
+                <option value="L">Large (L)</option>
+                <option value="XL">Extra Large (XL)</option>
+                <option value="XXL">XXL</option>
+                <option value="XS">Extra Small (XS)</option>
+            </select>
+
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" name="price" placeholder="e.g. 45.00" min="1" step="0.01" required>
+
+            <label for="stock">Quantity</label>
+            <input type="number" id="stock" name="stock" value="1" min="1" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description" rows="5"
+                placeholder="Describe the item, features, condition..." required></textarea>
+
+            <label>Product Image</label>
+            <div class="upload-box" onclick="document.getElementById('image-upload').click()">
+                <i class="fas fa-camera"></i>
+                <p>Click to upload or take a photo</p>
+                <input type="file" id="image-upload" name="image" accept="image/*" capture="environment"
+                    style="display: none" onchange="previewImage(this)">
+                <img id="image-preview" src="#" alt="Preview">
+            </div>
+
+            <button type="submit" id="sell-btn">List Item</button>
+        </form>
+    </section>
+
+    <footer class="section-p1">
+        <div class="col">
+            <img class="logo" src="images/logo.png" alt="CARA Logo">
+            <h4>Contact</h4>
+            <p><strong>Address: </strong> Road, Near By Patkar Varde College, Goregaon (W), Mumbai- 400 104</p>
+            <p><strong>Phone: </strong> +91 8591292225 / +91 9619419434</p>
+            <p><strong>Hours: </strong> 10:00 - 22:00, Mon - Sat</p>
+        </div>
+        <div class="col">
+            <h4>About</h4>
+            <a href="about.html">About us</a>
+            <a href="#">Delivery Information</a>
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms & Conditions</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+        <div class="col">
+            <h4>My Account</h4>
+            <a href="signin.html">Sign In</a>
+            <a href="cart.html">View Cart</a>
+            <a href="#">My Wishlist</a>
+            <a href="#">Track My Order</a>
+            <a href="#">Help</a>
+        </div>
+        <div class="copyright">
+            <p>© 2024 CARA - All Rights Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Preview Image
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const preview = document.getElementById('image-preview');
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.querySelector('.upload-box i').style.display = 'none';
+                    document.querySelector('.upload-box p').style.display = 'none';
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Handle Form Submit
+        const sellForm = document.getElementById('sell-form');
+        sellForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Check Auth
+            const token = localStorage.getItem('token');
+            if (!token) {
+                showCustomModal({
+                    type: 'warning',
+                    title: 'Login Required',
+                    message: 'You must be logged in to sell products.',
+                    confirmText: 'Login Now',
+                    onConfirm: () => window.location.href = 'login.html'
+                });
+                return;
+            }
+
+            const btn = document.getElementById('sell-btn');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Listing...';
+            btn.disabled = true;
+
+            const formData = new FormData(sellForm);
+
+            try {
+                const response = await fetch('/api/products', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                        // Content-Type is auto-set by browser for FormData
+                    },
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    showCustomModal({
+                        type: 'success',
+                        title: 'Success!',
+                        message: 'Your product has been listed successfully!',
+                        confirmText: 'View in Shop',
+                        onConfirm: () => window.location.href = 'Shop.html'
+                    });
+                } else {
+                    showCustomModal({
+                        type: 'warning',
+                        title: 'Error',
+                        message: data.message || 'Failed to list product.'
+                    });
+                    btn.innerHTML = 'List Item';
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error(error);
+                showCustomModal({
+                    type: 'warning',
+                    title: 'Error',
+                    message: 'Network error occurred.'
+                });
+                btn.innerHTML = 'List Item';
+                btn.disabled = false;
+            }
+        });
+    </script>
+    <script>
+        // Auth Protection
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in
+            if (!auth.isLoggedIn()) {
+                const message = encodeURIComponent("Join our community! Please log in to start selling your unique items.");
+                window.location.href = `login.html?message=${message}`;
+            }
+        });
+    </script>
+</body>
+
+</html>
